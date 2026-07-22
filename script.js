@@ -154,45 +154,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // =============================================
     // [3] Portfolio Filter with Animated Pill
+    // (Dinonaktifkan — project sekarang menggunakan featured card tunggal)
     // =============================================
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const portfolioCards = document.querySelectorAll('.portfolio-card');
-    const pill = document.getElementById('filterPill');
+    // Filter buttons dihapus dari HTML, logic ini dipertahankan untuk referensi.
+    //
+    // const filterButtons = document.querySelectorAll('.filter-btn');
+    // const portfolioCards = document.querySelectorAll('.portfolio-card');
+    // const pill = document.getElementById('filterPill');
+    // ...
 
-    function movePill(btn) {
-        if (!pill) return;
-        pill.style.left  = btn.offsetLeft + 'px';
-        pill.style.width = btn.offsetWidth + 'px';
-    }
-
-    const activeBtn = document.querySelector('.filter-btn.active');
-    if (activeBtn) {
-        requestAnimationFrame(() => movePill(activeBtn));
-    }
-
-    filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
-            movePill(button);
-
-            const targetFilter = button.getAttribute('data-filter');
-            portfolioCards.forEach(card => {
-                card.style.opacity = '0';
-                card.style.transform = 'scale(0.9)';
-                setTimeout(() => {
-                    const show = targetFilter === 'all' || card.getAttribute('data-category') === targetFilter;
-                    card.style.display = show ? 'block' : 'none';
-                    if (show) {
-                        setTimeout(() => {
-                            card.style.opacity = '1';
-                            card.style.transform = 'scale(1)';
-                        }, 50);
-                    }
-                }, 300);
-            });
-        });
-    });
 
     // =============================================
     // 5. Vanilla Modal + Cert Overlay + Tilt + Dots
