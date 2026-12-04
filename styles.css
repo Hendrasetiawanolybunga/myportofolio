@@ -225,10 +225,13 @@ section {
     margin: 0 auto;
 }
 
-.nav-logo h2 {
+.nav-logo h2,
+.nav-logo .nav-brand {
     color: var(--dark-color);
     font-weight: 700;
     font-size: 1.5rem;
+    text-decoration: none;
+    display: inline-block;
 }
 
 .nav-menu {
@@ -329,8 +332,30 @@ section {
 .hero-title {
     font-size: clamp(0.95rem, 2vw, 1.1rem);
     color: var(--text-light);
-    margin-bottom: 30px;
+    margin-bottom: 14px;
     font-weight: 500;
+}
+
+.hero-bio {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.65;
+    margin-bottom: 26px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-bio strong {
+    color: var(--dark-color);
+    font-weight: 600;
+}
+
+@media screen and (min-width: 992px) {
+    .hero-bio {
+        margin-left: 0;
+        margin-right: 0;
+    }
 }
 
 .hero-buttons {
@@ -799,6 +824,12 @@ section {
 }
 
 /* ---- Featured Project Card ---- */
+.projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
 .project-featured {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -840,6 +871,36 @@ section {
 
 .project-featured:hover .project-featured-img img {
     transform: scale(1.04);
+}
+
+.project-img-placeholder {
+    width: 100%;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    padding: 24px;
+    border: 2px dashed rgba(10, 25, 47, 0.2);
+    border-radius: 14px;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.project-img-placeholder i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    opacity: 0.65;
+}
+
+.project-img-placeholder code {
+    background: rgba(10, 25, 47, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
 }
 
 /* LIVE badge */
@@ -1914,10 +1975,21 @@ section {
 
     .hero-title {
         font-size: 0.85rem !important;
-        margin-bottom: 15px !important;
+        margin-bottom: 10px !important;
         line-height: 1.4 !important;
         color: #e2e8f0 !important;
         text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-bio {
+        font-size: 0.85rem;
+        color: #cbd5e1;
+        margin-bottom: 18px;
+        line-height: 1.55;
+    }
+
+    .hero-bio strong {
+        color: var(--white);
     }
 
     .hero-buttons {

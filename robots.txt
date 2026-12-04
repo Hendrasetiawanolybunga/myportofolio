@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hendrabunga.my.id/sitemap.xml
+
